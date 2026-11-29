@@ -4,9 +4,9 @@
 ![python](https://img.shields.io/badge/python-3.9%2B%20%C2%B7%20stdlib%20only-blue)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-This is a small command-line tool that ranks vulnerability findings so the CVEs on CISA's Known Exploited Vulnerabilities (KEV) list come first, followed by asset criticality, EPSS and CVSS. It uses only the Python standard library and runs offline against a KEV file. I wrote it to think through a question: if a team can fix only a slice of its open findings this sprint, which slice should it be?
+If you can patch only part of your vulnerability backlog this sprint, this command-line tool gives you a ranked list to review. Give it a CSV of findings and a local copy of CISA's Known Exploited Vulnerabilities (KEV) catalog. It weighs known exploitation, how important the affected asset is, estimated exploitation likelihood (EPSS), and severity (CVSS, if supplied). Being listed in KEV gives a finding the largest boost, but doesn't guarantee it ranks first. The offline workflow needs only Python's standard library.
 
-It is a case study, not an implementation of CISA BOD 26-04, which sets deadlines from a lookup table and not from a score ([how they differ](docs/bod-26-04.md)). The weights and the tests are my own design. The same score is used in [kevgate](https://github.com/samiali38183/kevgate), a service built around it, and in [kevgate-admit](https://github.com/samiali38183/kevgate-admit), a Kubernetes admission webhook.
+The [saved snapshot analysis](docs/real_data_analysis.md) shows how the ranking behaves with real KEV and EPSS data, invented assets, and no CVSS. The weights have not been tested against patching outcomes. This is a prioritization case study, not a deadline calculator or an implementation of [CISA BOD 26-04](docs/bod-26-04.md). [KEVGate](https://github.com/samiali38183/kevgate) brings the scoring approach to an API, and [KEVGate Admit](https://github.com/samiali38183/kevgate-admit) uses it for Kubernetes admission policy.
 
 ![Left: EPSS scores of 1,779 known-exploited CVEs against 5,000 others, medians 0.533 and 0.006, AUC 0.9515. Right: this tool puts all 100 KEV findings of a 2,000-row list in its top 100, EPSS alone puts 65 and asset criticality alone puts 10. Bottom: the AUC is partly circular and the weights are unvalidated.](docs/img/hero-real-data.png)
 
